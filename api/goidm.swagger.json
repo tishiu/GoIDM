@@ -1,0 +1,186 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "api/goidm.proto",
+    "version": "version not set"
+  },
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {},
+  "definitions": {
+    "goidmAccount": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "account_name": {
+          "type": "string"
+        }
+      }
+    },
+    "goidmCreateAccountResponse": {
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "format": "uint64"
+        }
+      }
+    },
+    "goidmCreateDownloadTaskResponse": {
+      "type": "object",
+      "properties": {
+        "download_task": {
+          "$ref": "#/definitions/goidmDownloadTask"
+        }
+      }
+    },
+    "goidmCreateSessionResponse": {
+      "type": "object",
+      "properties": {
+        "account": {
+          "$ref": "#/definitions/goidmAccount"
+        }
+      }
+    },
+    "goidmDeleteDownloadTaskResponse": {
+      "type": "object"
+    },
+    "goidmDownloadStatus": {
+      "type": "string",
+      "enum": [
+        "UndefinedStatus",
+        "Pending",
+        "Downloading",
+        "Failed",
+        "Success"
+      ],
+      "default": "UndefinedStatus"
+    },
+    "goidmDownloadTask": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "of_account": {
+          "$ref": "#/definitions/goidmAccount"
+        },
+        "download_type": {
+          "$ref": "#/definitions/goidmDownloadType"
+        },
+        "url": {
+          "type": "string"
+        },
+        "download_status": {
+          "$ref": "#/definitions/goidmDownloadStatus"
+        }
+      }
+    },
+    "goidmDownloadType": {
+      "type": "string",
+      "enum": [
+        "UndefinedType",
+        "HTTP"
+      ],
+      "default": "UndefinedType"
+    },
+    "goidmGetDownloadTaskFileResponse": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "goidmGetDownloadTaskListResponse": {
+      "type": "object",
+      "properties": {
+        "download_task_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/goidmDownloadTask"
+          }
+        },
+        "total_download_task_count": {
+          "type": "string",
+          "format": "uint64"
+        }
+      }
+    },
+    "goidmUpdateDownloadTaskResponse": {
+      "type": "object",
+      "properties": {
+        "download_task": {
+          "$ref": "#/definitions/goidmDownloadTask"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "type_url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "runtimeError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "runtimeStreamError": {
+      "type": "object",
+      "properties": {
+        "grpc_code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "http_code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "http_status": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}
